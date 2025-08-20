@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cloudflare Pages Landing Page for Digital Marketing" />
+  <title>Your Brand – Digital Marketing</title>
+  <meta name="theme-color" content="#0d9488" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      background: #f9fafb;
+      color: #111827;
+    }
+    header {
+      background: #0d9488;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 2rem; }
+    header p { margin: 0.5rem 0 0; font-size: 1.125rem; }
+    main { max-width: 900px; margin:auto; padding:2rem 1rem; }
+    section { margin-bottom: 2rem; }
+    iframe { width: 100%; min-height:600px; border:none; border-radius:8px; }
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap:12px;
+      justify-content:center;
+      margin-top:1rem;
+    }
+    .platforms a {
+      flex:1 1 130px;
+      text-align:center;
+      padding:10px 16px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      color:white;
+    }
+    .upwork { background:#6fda44; color:#111827; }
+    .fiverr { background:#1dbf73; }
+    .freelancer { background:#006aff; }
+    .pph { background:#ff5a5f; }
+    .problogger { background:#222222; }
+    .clarity { background:#f59e0b; color:#111827; }
+    footer {
+      background:#111827;
+      color:#f3f4f6;
+      text-align:center;
+      padding:1rem;
+      font-size:0.875rem;
+    }
+    @media (max-width:600px){
+      header h1{ font-size:1.5rem; }
+      header p{ font-size:1rem; }
+    }
+    @media (prefers-color-scheme: dark){
+      body { background:#111827; color:#f3f4f6; }
+      header { background:#14b8a6; }
+      footer { background:#0f172a; color:#e5e7eb; }
+      .platforms a { color:white; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Brand</h1>
+    <p>Grow smarter with free digital marketing tools</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Join Our Community</h2>
+      <p>Fill in the form below to receive updates and free marketing resources.</p>
+      <iframe src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true">Loading…</iframe>
+    </section>
+
+    <section>
+      <h2>Top Freelance & Marketing Platforms</h2>
+      <div class="platforms">
+        <a href="https://www.upwork.com/" target="_blank" class="upwork" onclick="track('platform_click',{platform:'Upwork'})">Upwork</a>
+        <a href="https://www.fiverr.com/" target="_blank" class="fiverr" onclick="track('platform_click',{platform:'Fiverr'})">Fiverr</a>
+        <a href="https://www.freelancer.com/" target="_blank" class="freelancer" onclick="track('platform_click',{platform:'Freelancer'})">Freelancer</a>
+        <a href="https://www.peopleperhour.com/" target="_blank" class="pph" onclick="track('platform_click',{platform:'PeoplePerHour'})">PeoplePerHour</a>
+        <a href="https://problogger.com/" target="_blank" class="problogger" onclick="track('platform_click',{platform:'ProBlogger'})">ProBlogger</a>
+        <a href="https://clarity.fm/" target="_blank" class="clarity" onclick="track('platform_click',{platform:'Clarity.fm'})">Clarity.fm</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why Choose Us?</h2>
+      <ul>
+        <li>✔ Cloudflare Pages-powered landing page</li>
+        <li>✔ Free digital marketing resources</li>
+        <li>✔ Zaraz-ready for analytics tracking</li>
+        <li>✔ Clean, mobile-first, responsive design</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Your Brand. Built with Cloudflare Pages Free Plan.</p>
+  </footer>
+
+  <!-- Zaraz Queue Placeholder -->
+  <script>
+    window.zaraz = window.zaraz || { trackQueue: [] };
+    function track(event, data={}) {
+      if(window.zaraz && window.zaraz.track){
+        window.zaraz.track(event, data);
+      } else {
+        window.zaraz.trackQueue.push([event, data]);
+      }
+    }
+
+    // Track Google Form loaded event
+    const formFrame = document.querySelector('iframe');
+    if(formFrame){
+      formFrame.addEventListener('load', ()=>{ track('form_loaded'); });
+    }
+
+    // Adaptive iframe height
+    function resizeForm(){
+      if(formFrame){
+        const h = Math.max(480, Math.min(900, Math.round(window.innerHeight*0.8)));
+        formFrame.style.height = h+'px';
+      }
+    }
+    window.addEventListener('resize', resizeForm);
+    window.addEventListener('orientationchange', resizeForm);
+    document.addEventListener('DOMContentLoaded', resizeForm);
+  </script>
+</body>
+</html>
